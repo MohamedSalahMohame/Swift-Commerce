@@ -1,0 +1,905 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+
+        #on-offer {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+
+    /* Modal overlay */
+    .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    }
+
+    /* Modal box */
+    .modal-content {
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    width: 85%; /* Slightly narrower */
+    max-width: 600px; /* Compact and professional */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+    }
+
+    /* Close button */
+    .close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #444;
+    }
+
+    .close:hover {
+    color: red;
+    }
+
+    /* Body layout */
+    .modal-body {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start; /* Align info from the top */
+    }
+
+    /* Image */
+    .modal-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start; /* Keep image aligned left */
+    }
+
+    .modal-image img {
+    width: 220px; /* Fixed size for full visibility */
+    height: auto;
+    border-radius: 8px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    }
+
+    /* Info section */
+    .modal-info {
+    flex: 2;
+    text-align: left; /* Align text to start */
+    font-size: 14px;
+    color: #333;
+    }
+
+    .modal-info .product-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #111;
+    }
+
+    .modal-info p {
+    margin: 6px 0;
+    line-height: 1.4;
+    }
+
+    .offer-text {
+    color: red;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 15px;
+    }
+
+
+    /* Add to Cart button inside modal */
+    #detailAddToCart {
+    display: block; /* makes it behave like a block element */
+    margin: 20px auto 0; /* centers it horizontally with top spacing */
+    padding: 12px 30px; /* increases button size */
+    font-size: 15px; /* slightly larger text */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #28a745;
+    color: white;
+    font-weight: bold;
+    transition: background 0.2s;
+    }
+
+    #detailAddToCart:hover {
+    background: #1e7e34;
+    }
+
+    body.tablets .device-card img {
+    width: 210px; /* Fixed width */
+    height: 160px; /* Fixed height */
+    object-fit: contain; /* Show full image */
+    background-color: #f9f9f9; /* Fill background for empty space */
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.4s ease; /* smooth animation */
+    }
+
+    body.tablets .device-card img:hover {
+    transform: scale(1.1); /* zoom in */
+    }
+
+
+    body.phone .device-card img {
+    max-width: 210px;
+    max-height: 147px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.4s ease; /* smooth animation */
+    }
+
+    body.phone .device-card img:hover {
+    transform: scale(1.1); /* zoom in by 20% */
+    }
+
+
+
+    body.computer .device-card img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    display: block;
+    margin: 0 auto 10px;
+    transition: transform 0.4s ease; /* smooth animation */
+    }
+
+    body.computer .device-card img:hover {
+    transform: scale(1.1); /* zoom in */
+    }
+
+    /*footer*/
+    .footer {
+    background-color: #232f3e;
+    color: white;
+    margin-top: 40px;
+    padding: 40px 20px 20px;
+    }
+
+    .footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    }
+
+    .footer h3, .footer h4 {
+    margin-bottom: 15px;
+    color: #ff9900;
+    }
+
+    .footer p, .footer ul {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ddd;
+    }
+
+    .footer ul {
+    list-style: none;
+    padding: 0;
+    }
+
+    .footer ul li {
+    margin-bottom: 8px;
+    }
+
+    .footer ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: color 0.3s;
+    }
+
+    .footer ul li a:hover {
+    color: #ff9900;
+    }
+
+    .social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 20px;
+    color: white;
+    transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+    color: #ff9900;
+    }
+
+    .footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+    }
+
+    .footer-bottom a {
+    color: #ff9900;
+    text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+    text-decoration: underline;
+    }
+    #categorySelect:focus {
+    outline: none;
+    box-shadow: none;
+    }
+
+
+    /* Sidebar Container */
+    .sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px; /* hidden off screen */
+    width: 320px;
+    height: 100%;
+    background-color: #fff;
+    padding: 0;
+    overflow-y: auto;
+    transition: left 0.4s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+    z-index: 1001;
+    visibility: hidden;
+    font-family: Arial, sans-serif;
+    }
+
+    .sidebar.open {
+    left: 0;
+    visibility: visible;
+    }
+
+    /* Sidebar Header */
+    .sidebar-header {
+    background-color: #232f3e; /* Amazon dark blue */
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    }
+
+    .sidebar-header .hello {
+    font-size: 21px;
+    font-weight: bold;
+    color: white;
+    }
+
+    .clossse-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    }
+
+    /* Section Wrapper */
+    .sidebar-section {
+    border-bottom: 1px solid #ddd; /* 🔥 خط فاصل بين كل قسم */
+    padding-bottom: 30px;
+    margin-bottom: 10px;
+    }
+
+    /* Section Titles */
+    .sidebar-section h3 {
+    margin: 15px 0 10px 20px;
+    font-size: 18px;
+    color: #111;
+    font-weight: bold;
+    padding-left: 13px; /* 🔥 عريض */
+    /*                text-transform: uppercase;
+
+    */
+    }
+
+    /* Links List */
+    .sidebar-section ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    }
+
+    .sidebar-section ul li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #111;
+    transition: background 0.2s ease;
+    padding-left: 33px;
+    }
+
+    .sidebar-section ul li a:hover {
+    background-color: #f3f3f3;
+    }
+
+    /* Overlay */
+    .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 1000;
+    }
+
+    .overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+    }
+
+    /* Prevent body scroll */
+    body.no-scroll {
+    overflow: hidden;
+    }
+
+
+    /* العناصر الإضافية تبقى مخفية في الأول */
+    /* العناصر الإضافية مخفية في البداية */
+    .extra-category {
+    display: none;
+    }
+
+
+
+    </style>
+</head>
+<body>
+    <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #232f3e; color: white; height: 50px;">
+        <div class="header-left" style="display: flex; align-items: center;">
+            <img src="Swift.png" alt="Logo" class="logo" style="height: 40px;">
+            <span style="display: flex; align-items: center; margin-left: 50px;">
+                Driven in Egypt
+                <img src="location.png" alt="Location" style="width: 40px; height: 40px; margin-right: 5px;">
+            </span>
+        </div>
+
+        <div class="search-bar"
+             style="display: flex; align-items: center; flex: 1; margin: 0 20px; max-width: 600px;">
+
+            <select id="categorySelect"
+                    style="height: 40px; border: none; padding: 0 10px; border-radius: 5px 0 0 5px; background: #f3f3f3;">
+                <option value="">All</option>
+                <option value="Phone">Phone</option>
+                <option value="Computer">Computer</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Headphone">Headphone</option>
+                <option value="Screens">Screens</option>
+                <option value="Tablets">Tablets</option>
+                <option value="Cameras">Cameras</option>
+                <option value="Networking">Networking</option>
+                <option value="TVs">TVs</option>
+                <option value="Drones">Drones</option>
+                <option value="Radio">Radio</option>
+                <option value="Portable">Portable</option>
+                <option value="Printer">Printer</option>
+                <option value="Projector">Projector</option>
+            </select>
+
+            <input id="searchInput" type="text" placeholder="Search..."
+                   style="flex: 1; height: 40px; padding: 0 10px; border: none; outline: none;">
+
+            <button id="searchBtn"
+                    style="height: 40px; width: 45px; border: none; background: #e61010; border-radius: 0 5px 5px 0; cursor: pointer;">
+                🔍
+            </button>
+        </div>
+
+
+        <div id="sign-in-text" style="margin-right: 25px; cursor: pointer;">
+            Register
+        </div>
+        <div id="login-text" style="margin-right: 25px; cursor: pointer;">
+            Login
+        </div>
+
+
+        <!--Registration Modal-->
+        <div id="register-modal">
+            <form id="register-form" class="register-box">
+                <button type="button" class="close-btn" id="close-register">&times;</button>
+
+                <h2>Create Account</h2>
+                <input type="text" id="reg-name" placeholder="Your Name" required>
+                <input type="email" id="reg-email" placeholder="Your Email" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+        <!--Login Modal-->
+        <div id="login-modal" style="margin-top:2px;margin-right:20px">
+            <form id="login-form" class="register-box">
+                <button type="button" class="close-btn" id="close-login">&times;</button>
+
+                <h2>Login</h2>
+                <input type="text" id="login-name" placeholder="Your Name" required>
+
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+
+    </header>
+
+    <nav style="height:50px; background-color: #37475a;">
+        <div style="display: flex; align-items: center; gap: 125px; margin-left: 58px; margin-right: -30px;">
+            <span id="openSidebar" class="nav-link">&#9776; All</span>
+            <a href="offers.html" class="nav-link">Offers</a>
+            <a href="index.html" class="nav-link" id="homeLink">Home</a>
+            <a href="order.html" class="nav-link">Orders</a>
+            <a href="cart.html" class="nav-link">Cart</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="filters">
+            <!--<center><h3 style="margin-top:0px">Filter Products</h3></center>-->
+            <div style="background:#f9f9f9; padding:15px; border-radius:10px; margin-bottom:20px;">
+                <center>
+                    <h3 style="margin-top:0; margin-bottom:-5px; font-size:20px; font-weight:600; color:#444; border-bottom:2px solid #ddd; padding-bottom:8px;">
+                        Filter Products
+                    </h3>
+                </center>
+            </div>
+
+            <label for="brand">Brand</label>
+            <select id="brand">
+                <option value="">All</option>
+
+                <option value="Redmi">Redmi</option>
+                <option value="Relmi">Relmi</option>
+                <option value="Apple">Apple</option>
+                <option value="Samsung">Samsung</option>
+            </select>
+            <label for="min-price">Min Price</label>
+            <input type="number" id="min-price" placeholder="0">
+            <label for="max-price">Max Price</label>
+            <input type="number" id="max-price" placeholder="1000">
+            <label for="features">Features</label>
+            <input type="text" id="features" placeholder="e.g. 5G, Dual SIM">
+ 
+            <div style="margin-top:10px;">
+                <label for="on-offer" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <span>On Offer Only</span>
+                    <input type="checkbox" id="on-offer">
+                </label>
+            </div>
+
+
+
+            <label for="specification">Specification</label>
+            <select id="specification">
+                <option value="">All</option>
+                <option value="4RAM,128GB,1.5GHZ">4 RAM, 128GB, 1.5GHZ</option>
+                <option value="6RAM,128GB,3GHZ">6 RAM, 128GB, 3GHZ</option>
+                <option value="8RAM,512GB,6GHZ">8 RAM, 512GB, 6GHZ</option>
+            </select>
+            <button class="apply-btn">Apply Filters</button>
+        </aside>
+
+        <main class="device-list">
+            <!--<center>
+                <h2 id="categoryTitle" style="margin-bottom:50px;font-size:30px;">Devices in Category</h2>
+            </center>-->
+            <div style="text-align:center; margin-bottom:50px;">
+                <h2 id="categoryTitle" style="font-size:32px; font-weight:700; color:#333; margin:20px 0;">
+                    Devices in Category
+                </h2>
+            </div>
+            <center><div id="productContainer" class="device-grid"></div></center>
+        </main>
+    </div>
+
+
+    <!-- Sidebar & overlay -->
+    <div id="sidebarOverlay" class="overlay"></div>
+
+    <div id="sidebar" class="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <div class="user-info">
+                <span class="hello">Hello, Sign in</span>
+            </div>
+            <button id="closeSidebar" class="clossse-btn">&times;</button>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Trending</h3>
+            <ul>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">New Releases</a></li>
+                <li><a href="https://localhost:7017/offers.html">Offers</a></li>
+
+                <li><a href="#">Movers & Shakers</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Shop by Category</h3>
+            <ul id="categoryList">
+                <!-- العناصر اللي بتظهر دايمًا -->
+                <li><a href="https://localhost:7017/products.html?category=Phone">Phone</a></li>
+                <li><a href="https://localhost:7017/products.html?category=Computer">Computer</a></li>
+                <li class="extra-category"><a href="#">Cameras</a></li>
+                <li><a href="#">Headphone</a></li>
+
+                <!-- العناصر المخفية -->
+                <li class="extra-category"><a href="#">Laptop</a></li>
+                <li class="extra-category"><a href="#">Screens</a></li>
+                <li><a href="https://localhost:7017/products.html?category=Tablets">Tablet</a></li>
+
+                <li class="extra-category"><a href="#">Smart Home Devices</a></li>
+                <li class="extra-category"><a href="#">Networking</a></li>
+                <li class="extra-category"><a href="#">Wearable Technology</a></li>
+                <li class="extra-category"><a href="#">TVs</a></li>
+                <li class="extra-category"><a href="#">Drones</a></li>
+                <li class="extra-category"><a href="#">Radio</a></li>
+                <li class="extra-category"><a href="#">Portable</a></li>
+                <li class="extra-category"><a href="#">Printer</a></li>
+                <li class="extra-category"><a href="#">Projector</a></li>
+
+                <!-- زر "See All" -->
+                <li><a href="#" id="seeAllBtn">See All</a></li>
+            </ul>
+        </div>
+
+
+        <div class="sidebar-section">
+            <h3>Programs & Features</h3>
+            <ul>
+                <li><a href="#">Swift Outlet</a></li>
+                <li><a href="#">Sell on SwiftCommerce</a></li>
+                <li><a href="#">Subscribe & Save</a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Help & Settings</h3>
+            <ul>
+                <li><a href="#">Your Account</a></li>
+                <li>
+                    <a href="#">
+                        <span style="margin-right:3px;">🌐</span> English
+                    </a>
+                </li>
+
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/6.6.6/css/flag-icons.min.css">
+
+                <li>
+                    <a href="#">
+                        <span class="fi fi-eg" style="margin-right:8px;"></span>Egypt
+                    </a>
+                </li>
+
+                <!--<li><a href="#">Egypt</a></li>-->
+                <li><a href="#">Help</a></li>
+                <li><a href="#">Sign in</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- About Section -->
+            <div class="footer-col">
+                <h3>SwiftCommerce</h3>
+                <p>
+                    Your trusted online marketplace in Egypt.
+                    We provide the best deals, fast delivery,
+                    and secure shopping experience.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#">Offers</a></li>
+                    <li><a href="order.html">Orders</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p>Email: support@swiftcommerce.com</p>
+                <p>Phone: +20 123 456 7890</p>
+                <p>Address: Cairo, Egypt</p>
+
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+                <!-- أيقونات السوشيال ميديا -->
+                <div class="social-icons" style="text-align: center; margin-top: 20px; margin-left:-66px;">
+                    <a href="#" style="margin: 0 10px; color:#3b5998; font-size:24px;">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" style="margin: 0 10px; color:#1da1f2; font-size:24px;">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" style="margin: 0 10px; color:#e1306c; font-size:24px;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" style="margin: 0 10px; color:#0077b5; font-size:24px;">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" style="margin: 0 10px; color:#ff0000; font-size:24px;">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 SwiftCommerce. All Rights Reserved.</p>
+            <p>
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a> |
+                <a href="#">Careers</a>
+            </p>
+        </div>
+    </footer>
+
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <!-- Left: Product Image -->
+                <div class="modal-image">
+                    <img id="detailImage" src="" alt="Product Image">
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="modal-info">
+                    <h2 id="detailTitle" class="product-name"></h2>
+                    <p><strong>Brand:</strong> <span id="detailBrand"></span></p>
+                    <!--<p><strong>Price:</strong> <span id="detailPrice"></span> EGP</p>-->
+                    <p><strong>Price:</strong>$<span id="detailPrice"></span></p>
+
+                    <p><strong>Specifications:</strong> <span id="detailType"></span></p>
+                    <p><strong>Description:</strong> <span id="detailDescription"></span></p>
+                    <p id="detailOffer" class="offer-text"></p>
+
+                    <!-- ✅ Add to Cart Button -->
+                    <button id="detailAddToCart" class="add-btn">Add to Cart</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const backendUrl = "https://localhost:7017/api";
+            const imageBaseUrl = "https://localhost:7017/images/";
+            const productContainer = document.getElementById("productContainer");
+            const modal = document.getElementById("productModal");
+            const closeBtn = modal.querySelector(".close");
+
+            const urlParams = new URLSearchParams(location.search);
+            const rawCategory = urlParams.get("category") || "Phone";
+
+            // normalize category name for CSS
+            const safeCategory = rawCategory.toLowerCase().trim();
+            document.body.classList.remove("phone", "computer", "tablets");
+            if (safeCategory.startsWith("phone")) document.body.classList.add("phone");
+            else if (safeCategory.startsWith("computer")) document.body.classList.add("computer");
+            else if (safeCategory.startsWith("tablet")) document.body.classList.add("tablets");
+
+            // page title
+            const categoryTitleEl = document.getElementById("categoryTitle");
+            if (categoryTitleEl) {
+                categoryTitleEl.textContent =
+                    rawCategory === "All"
+                        ? "All Products"
+                        : `${rawCategory} Products`;
+            }
+
+            const category = rawCategory; // for API
+
+            // === Build API URL from filters ===
+            function buildUrl(filters = {}) {
+                const qs = new URLSearchParams();
+                qs.set("category", category);
+                if (filters.brand) qs.set("brand", filters.brand);
+                if (filters.minPrice) qs.set("minPrice", filters.minPrice);
+                if (filters.maxPrice) qs.set("maxPrice", filters.maxPrice);
+                if (filters.features) qs.set("features", filters.features);
+                if (filters.onOffer) qs.set("onOffer", "true");
+                if (filters.specification) qs.set("type", filters.specification);
+                if (filters.search) qs.set("search", filters.search);
+                return `${backendUrl}/ProductFilter?${qs.toString()}`;
+            }
+
+            async function fetchJson(url) {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(await res.text());
+                return res.json();
+            }
+
+            // === Render products ===
+            function renderProducts(items) {
+                productContainer.innerHTML = "";
+                if (!items || !items.length) {
+                    productContainer.innerHTML = "<p>No products found.</p>";
+                    return;
+                }
+                items.forEach(p => {
+                    const card = document.createElement("div");
+                    card.className = "device-card";
+                    const imgUrl = `${imageBaseUrl}${encodeURIComponent(p.title)}.jpg`;
+
+                    card.innerHTML = `
+                        <img src="${imgUrl}" alt="${p.title}" onerror="this.src='fallback.jpg'">
+                        <h4>${p.title}</h4>
+                        <p><strong>Brand:</strong> ${p.brand ?? ""}</p>
+                        <p><strong>Price:</strong> $${p.price}</p>
+                        <small>${p.description ?? ""}</small><br>
+                        <div><button class="view-btn" data-id="${p.id}">View Details</button></div>
+                        <br />
+                        <div><button class="add-btn" data-id="${p.id}">Add to Cart</button></div>
+                    `;
+                    productContainer.appendChild(card);
+                });
+            }
+
+            // === Add to Cart (fixed) ===
+            async function addToCart(productId) {
+                try {
+                    const token = localStorage.getItem("token");
+                    if (!token) {
+                        alert("⚠️ Please login first!");
+                        return;
+                    }
+
+                    const res = await fetch(`${backendUrl}/Cart/add?productId=${productId}`, {
+                        method: "POST",
+                        headers: {
+                            "Authorization": `Bearer ${token}`,
+                            "Content-Type": "application/json"
+                        }
+                    });
+
+                    if (res.ok) {
+                        alert("✅ Product added to cart!");
+                    } else {
+                        const msg = await res.text().catch(() => res.statusText);
+                        alert("❌ Failed to add: " + msg);
+                    }
+                } catch (err) {
+                    alert("❌ Error adding to cart: " + err.message);
+                }
+            }
+
+            // === Open Product Modal ===
+            async function openProductModal(productId) {
+                try {
+                    const detail = await fetchJson(`${backendUrl}/Products/${productId}`);
+
+                    document.getElementById("detailTitle").textContent = detail.title;
+                    document.getElementById("detailBrand").textContent = detail.brand;
+                    document.getElementById("detailPrice").textContent = detail.price;
+                    document.getElementById("detailType").textContent = detail.type ?? "";
+                    document.getElementById("detailDescription").textContent = detail.description ?? "";
+
+                    const offerEl = document.getElementById("detailOffer");
+                    if (detail.offer && detail.offer > 0) {
+                        offerEl.textContent = `Offer: $${detail.offer}`;
+                        offerEl.style.display = "block";
+                    } else {
+                        offerEl.style.display = "none";
+                    }
+
+                    const imgEl = document.getElementById("detailImage");
+                    imgEl.src = `${imageBaseUrl}${encodeURIComponent(detail.title)}.jpg`;
+
+                    // modal Add to Cart
+                    const modalAddBtn = document.getElementById("detailAddToCart");
+                    modalAddBtn.onclick = () => addToCart(detail.id);
+
+                    modal.style.display = "flex";
+                } catch {
+                    alert("Failed to load product details");
+                }
+            }
+
+            // === Modal close ===
+            closeBtn.onclick = () => modal.style.display = "none";
+            window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+
+            // === Event delegation for product buttons ===
+            productContainer.addEventListener("click", async e => {
+                const addBtn = e.target.closest(".add-btn");
+                if (addBtn) return addToCart(addBtn.dataset.id);
+
+                const viewBtn = e.target.closest(".view-btn");
+                if (viewBtn) return openProductModal(viewBtn.dataset.id);
+            });
+
+            // === Filters ===
+            document.querySelector(".apply-btn").addEventListener("click", async () => {
+                const filters = {
+                    brand: document.getElementById("brand").value,
+                    minPrice: document.getElementById("min-price").value,
+                    maxPrice: document.getElementById("max-price").value,
+                    features: document.getElementById("features").value,
+                    onOffer: document.getElementById("on-offer").checked,
+                    specification: document.getElementById("specification").value,
+                    search: document.getElementById("searchInput").value
+                };
+                const url = buildUrl(filters);
+                const data = await fetchJson(url);
+                renderProducts(data);
+            });
+
+            // === Search ===
+            document.getElementById("searchBtn").addEventListener("click", async () => {
+                const filters = { search: document.getElementById("searchInput").value };
+                const url = buildUrl(filters);
+                const data = await fetchJson(url);
+                renderProducts(data);
+            });
+
+            // === Initial load ===
+            (async () => {
+                const url = buildUrl();
+                const data = await fetchJson(url);
+                renderProducts(data);
+            })();
+        });
+    </script>
+
+
+</body>
+</html>
+
