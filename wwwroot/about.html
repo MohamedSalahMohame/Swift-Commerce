@@ -681,7 +681,7 @@
                 <p>Email: support@swiftcommerce.com</p>
                 <p>Phone: +20 123 456 7890</p>
                 <p>Address: Cairo, Egypt</p>
-             
+
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
                 <!-- أيقونات السوشيال ميديا -->
@@ -717,50 +717,9 @@
     </footer>
 
     <script src="script.js"></script>
-    <!--<script src="js/auth.js"></script>-->
-    <script>
-        const openBtn = document.getElementById("openSidebar");
-        const closeBtn = document.getElementById("closeSidebar");
-        const sidebar = document.getElementById("sidebar");
-        const overlay = document.getElementById("sidebarOverlay");
+    <script src="About.js"></script>
 
-        function openSidebar() {
-            sidebar.classList.add("open");
-            overlay.classList.add("active");
-            document.body.style.overflow = "hidden"; // 🚫 منع الاسكرول
-        }
-
-        function closeSidebar() {
-            sidebar.classList.remove("open");
-            overlay.classList.remove("active");
-            document.body.style.overflow = ""; // ✅ رجوع الاسكرول الطبيعي
-        }
-
-        openBtn.addEventListener("click", openSidebar);
-        closeBtn.addEventListener("click", closeSidebar);
-        overlay.addEventListener("click", closeSidebar);
-    </script>
-    <script>
-        const seeAllBtn = document.getElementById("seeAllBtn");
-        const extraCategories = document.querySelectorAll(".extra-category");
-
-        seeAllBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-
-            // اظهار / اخفاء العناصر الإضافية
-            extraCategories.forEach(item => {
-                if (item.style.display === "none" || item.style.display === "") {
-                    item.style.display = "block";
-                    seeAllBtn.textContent = "See Less"; // غير النص
-                } else {
-                    item.style.display = "none";
-                    seeAllBtn.textContent = "See All"; // رجع النص تاني
-                }
-            });
-        });
-    </script>
-
-</body>
-</html>
+</body >
+</html >
 
 
