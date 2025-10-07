@@ -1,0 +1,294 @@
+﻿
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    transition: 0.4s;
+    z-index: 1000;
+    overflow-x: hidden;
+}
+
+
+
+    .overlay.active {
+        width: 100%;
+    }
+
+/* Sidebar header */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+    .sidebar-header button {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+/* Sidebar sections */
+.sidebar h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #232f3e;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .sidebar ul li {
+        margin-bottom: 10px;
+    }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+            .sidebar ul li a:hover {
+                color: #e61010;
+            }
+
+
+/* Sidebar Container */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px; /* hidden off screen */
+    width: 320px;
+    height: 100%;
+    background-color: #fff;
+    padding: 0;
+    overflow-y: auto;
+    transition: left 0.4s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+    z-index: 1001;
+    visibility: hidden;
+    font-family: Arial, sans-serif;
+}
+
+    .sidebar.open {
+        left: 0;
+        visibility: visible;
+    }
+
+/* Sidebar Header */
+.sidebar-header {
+    background-color: #232f3e; /* Amazon dark blue */
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+    .sidebar-header .hello {
+        font-size: 21px;
+        font-weight: bold;
+        color: white;
+    }
+
+.clossse-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Section Wrapper */
+.sidebar-section {
+    border-bottom: 1px solid #ddd; /* 🔥 خط فاصل بين كل قسم */
+    padding-bottom: 30px;
+    margin-bottom: 10px;
+}
+
+    /* Section Titles */
+    .sidebar-section h3 {
+        margin: 15px 0 10px 20px;
+        font-size: 18px;
+        color: #111;
+        font-weight: bold;
+        padding-left: 13px; /* 🔥 عريض */
+        /*                text-transform: uppercase;
+
+        */
+    }
+
+    /* Links List */
+    .sidebar-section ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .sidebar-section ul li a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            color: #111;
+            transition: background 0.2s ease;
+            padding-left: 33px;
+        }
+
+            .sidebar-section ul li a:hover {
+                background-color: #f3f3f3;
+            }
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 1000;
+}
+
+    .overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+/* Prevent body scroll */
+body.no-scroll {
+    overflow: hidden;
+}
+
+
+/* العناصر الإضافية تبقى مخفية في الأول */
+/* العناصر الإضافية مخفية في البداية */
+.extra-category {
+    display: none;
+}
+
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .contact-heading h2 {
+        font-size: 30px;
+        color: #232f3e;
+        margin-bottom: 5px;
+        margin-top: 45px;
+    }
+
+    .contact-heading p {
+        font-size: 16px;
+        color: #555;
+    }
+/*footer*/
+.footer {
+    background-color: #232f3e;
+    color: white;
+    margin-top: 40px;
+    padding: 40px 20px 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer h3, .footer h4 {
+    margin-bottom: 15px;
+    color: #ff9900;
+}
+
+.footer p, .footer ul {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer ul li {
+        margin-bottom: 8px;
+    }
+
+        .footer ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+            .footer ul li a:hover {
+                color: #ff9900;
+            }
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 20px;
+    color: white;
+    transition: color 0.3s;
+}
+
+    .social-icons a:hover {
+        color: #ff9900;
+    }
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+}
+
+    .footer-bottom a {
+        color: #ff9900;
+        text-decoration: none;
+    }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+
+#categorySelect:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+
+
